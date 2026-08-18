@@ -11,33 +11,37 @@ module tb_mux_4;
     $monitor("%0t: sel = %b | a = %h | b = %h | c = %h | d = %h | muxOut = %h",
               $time, sel, a, b, c, d, muxOut);
 
-  for (sel = 2'b00; sel <= 2'b11; sel++) begin
-  
-    if (sel == 2'b00) begin
-      a = 32'hDDDDDDDD;
-      b = 32'hEEEEEEEE;
-      c = 32'hFFFFFFFF;
-      d = 32'h00000000;
-    end
-    else if (sel == 2'b01) begin
-      a = 32'h99999999;
-      b = 32'hAAAAAAAA;
-      c = 32'hBBBBBBBB;
-      d = 32'hCCCCCCCC;
-    end
-    else if (sel == 2'b10) begin
-      a = 32'h55555555;
-      b = 32'h66666666;
-      c = 32'h77777777;
-      d = 32'h88888888;
-    end
-    else begin
-      a = 32'h11111111;
-      b = 32'h22222222;
-      c = 32'h33333333;
-      d = 32'h44444444;
-    end
-    #10;
-  end
+    for (sel = 2'b00; sel <= 2'b11; sel++) begin
 
+      if (sel == 2'b00) begin
+        a = 32'h00000000;
+        b = 32'h01010101;
+        c = 32'h00111100;
+        d = 32'h11000011;
+      end
+
+      else if (sel == 2'b01) begin
+        a = 32'h11111111;
+        b = 32'h02020202;
+        c = 32'h00222200;
+        d = 32'h22000022;
+      end
+
+      else if (sel == 2'b10) begin
+        a = 32'h22222222;
+        b = 32'h03030303;
+        c = 32'h00333300;
+        d = 32'h33000033;
+      end
+
+      else begin
+        a = 32'h33333333;
+        b = 32'h04040404;
+        c = 32'h00444400;
+        d = 32'h44000044;
+      end
+      #10;
+    end
+    $stop;
+  end
 endmodule: tb_mux_4
