@@ -16,7 +16,7 @@ module tb_mux_4;
     c = 32'hCCCCCCCC;
     d = 32'hDDDDDDDD;
 
-    for (sel = 2'b00; sel != 2'b11; sel++);
+    for (sel = 2'b00; sel != 2'b11; sel++) begin
     if (sel == 2'b11) begin
       a = 32'h11111111;
       b = 32'h22222222;
