@@ -11,7 +11,7 @@ module tb_mux_4;
     $monitor("%0t: sel = %b | a = %h | b = %h | c = %h | d = %h | muxOut = %h",
               $time, sel, a, b, c, d, muxOut);
 
-    for (sel = 2'b00; sel <= 2'b11; sel++) begin
+    for (sel = 2'b00; sel != 2'b11; sel++) begin
 
       if (sel == 2'b00) begin
         a = 32'h00000000;
